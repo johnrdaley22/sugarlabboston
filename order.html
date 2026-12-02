@@ -64,7 +64,7 @@
     .new-badge{position:absolute;top:12px;right:12px;background:var(--dusty);color:var(--white);font-family:'Jost',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.2em;padding:4px 10px;border-radius:20px;z-index:2;}
     .flavor-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;}
     .bg-funfetti{background:linear-gradient(135deg,#f9e8f5,#f0c8e8);}
-.bg-pink{background:linear-gradient(135deg,#f8e0ec,#f0c8dc);}
+.bg-pink{background:linear-gradient(135deg,#f8e0ec,#f0c8dc);}#flavor-Dinner_Rolls,#flavor-Cookies,#fqrow-Dinner_Rolls_6-Pack,#fqrow-Dinner_Rolls_12-Pack,#fqrow-Chocolate_Chip_Cookies_Half_Dozen{display:none!important}
     .bg-cosmic{background:linear-gradient(135deg,#2a1a3e,#4a2a6e);}
     .bg-lemon{background:linear-gradient(135deg,#fffbe0,#f5e880);}
     .bg-smores{background:linear-gradient(135deg,#3d2b1f,#6b4226);}
@@ -286,7 +286,7 @@
 </div>
 </div>
 <div class="flavor-card reveal" id="flavor-Dinner_Rolls">
-<div class="new-badge">THANKSGIVING</div>
+<div class="new-badge">HOLIDAY</div>
 <div class="flavor-img bg-lemon"></div>
 <div class="flavor-body">
 <div class="flavor-name">Dinner Rolls</div>
@@ -294,7 +294,7 @@
 </div>
 </div>
 <div class="flavor-card reveal" id="flavor-Cookies">
-<div class="new-badge">THANKSGIVING</div>
+<div class="new-badge">HOLIDAY</div>
 <div class="flavor-img bg-carrot"></div>
 <div class="flavor-body">
 <div class="flavor-name">Brown Butter Chocolate Chip Cookies</div>
@@ -370,7 +370,7 @@
 <button type="button" class="fq-btn" onclick="changeQty('Funfetti',1)">+</button>
 </div>
 </div>
-<div style="margin:18px 0 6px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#7a8c6e;font-weight:500;">Thanksgiving Extras</div>
+<div style="margin:18px 0 6px;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#7a8c6e;font-weight:500;">Extras</div>
 <div class="flavor-qty-row" id="fqrow-Dinner_Rolls_6-Pack">
 <div class="fq-info">
 <div class="fq-name">Dinner Rolls (6 rolls)</div>
@@ -427,7 +427,7 @@
               </select>
             </div>
 <div class="form-group" id="pickupTimeGroup" style="display:none;">
-<label for="pickupTime">Pickup Time (Thanksgiving items)</label>
+<label for="pickupTime">Pickup Time</label>
 <select id="pickupTime"><option value="">Select a pickup time...</option><option>8:00 AM - 9:00 AM</option><option>9:00 AM - 10:00 AM</option><option>10:00 AM - 11:00 AM</option><option>11:00 AM - 12:00 PM</option><option>12:00 PM - 1:00 PM</option><option>1:00 PM - 2:00 PM</option><option>2:00 PM - 3:00 PM</option><option>3:00 PM - 4:00 PM</option><option>4:00 PM - 5:00 PM</option><option>5:00 PM - 6:00 PM</option></select>
 </div>
             <div class="form-group full">
@@ -506,11 +506,11 @@
         </div>
       </div>
 <details id="psPanel" open style="margin:20px 0;background:#fff;border:1px solid #f2d9d0;border-radius:14px;padding:16px 20px;">
-<summary style="cursor:pointer;font-weight:500;">Thanksgiving Drop Orders (<span id="psCount">0</span>)</summary>
+<summary style="cursor:pointer;font-weight:500;">Holiday Drop Orders (<span id="psCount">0</span>)</summary>
 <div id="psStats" style="margin:10px 0;font-size:.95rem;"></div>
 <div id="psTally" style="margin:10px 0;padding:12px;background:#faf4ee;border-radius:10px;font-size:.9rem;line-height:1.7;"></div>
 <div style="margin:10px 0;"><button type="button" id="psRefresh" style="padding:8px 14px;border:1px solid #c97a6b;background:#fff;color:#c97a6b;border-radius:8px;cursor:pointer;">Refresh</button></div>
-<div id="psRows"></div>
+<div id="psRows"></div><details id="psArch" style="margin-top:14px"><summary style="cursor:pointer;color:#7a6560;">Earlier drop (archive) (<span id="psArchCount">0</span>)</summary><div id="psArchRows" style="font-size:.85rem;"></div></details>
 </details>
 <script>
 (function(){
@@ -532,23 +532,23 @@ function render(rows){
   d.appendChild(el("div",o.name+"  -  "+o.status.toUpperCase(),"font-weight:500;"));
   d.appendChild(el("div",o.email+"  |  "+o.phone,"font-size:.85rem;"));
   d.appendChild(el("div",new Date(o.created_at).toLocaleString(),"font-size:.8rem;color:#7a6560;"));
-  if(o.pickup)d.appendChild(el("div","Pickup: "+o.pickup,"font-weight:500;color:#7a8c6e;"));
+  if(o.fulfillment==="Shipping"){d.appendChild(el("div","SHIPPING: "+(o.ship_address||""),"font-weight:500;color:#7a8c6e;"))}else if(o.pickup)d.appendChild(el("div","Pickup: "+o.pickup,"font-weight:500;color:#7a8c6e;"));
   (o.items||[]).forEach(function(i){d.appendChild(el("div",i.qty+" x "+i.name+" ("+i.desc+") - $"+i.qty*i.price,"font-size:.9rem;margin-top:2px;"))});
   if(o.roll_format)d.appendChild(el("div","Rolls: "+o.roll_format,"font-size:.9rem;"));
   if(o.notes)d.appendChild(el("div","Notes: "+o.notes,"font-size:.9rem;font-style:italic;"));
   d.appendChild(el("div","Total $"+o.total+"  |  "+o.payment,"font-weight:500;margin-top:4px;"));
   if(o.status==="pending")d.appendChild(btn("Confirm",function(){setStatus(o.id,"confirmed")}));
-  if(o.status==="pending"||o.status==="confirmed")d.appendChild(btn("Picked up",function(){setStatus(o.id,"completed")}));
+  if(o.status==="pending"||o.status==="confirmed")d.appendChild(btn(o.fulfillment==="Shipping"?"Shipped":"Picked up",function(){setStatus(o.id,"completed")}));
   if(o.status!=="cancelled")d.appendChild(btn("Cancel",function(){setStatus(o.id,"cancelled")}));
   box.appendChild(d)})
 }
-function load(){fetch(B+"?select=*&order=created_at.desc",{headers:H}).then(function(r){return r.json()}).then(function(j){render(Array.isArray(j)?j:[])}).catch(function(){document.getElementById("psRows").textContent="Could not load orders."})}
+function archive(rows){document.getElementById("psArchCount").textContent=rows.length;var b=document.getElementById("psArchRows");b.textContent="";rows.forEach(function(o){var t=(o.items||[]).map(function(i){return i.qty+" x "+i.name}).join(", ");b.appendChild(el("div",o.name+" | "+(o.pickup||"")+" | $"+o.total+" | "+o.status+" | "+t,"padding:6px 0;border-bottom:1px solid #f2d9d0;"))})}function load(){fetch(B+"?select=*&order=created_at.desc",{headers:H}).then(function(r){return r.json()}).then(function(j){j=Array.isArray(j)?j:[];render(j.filter(function(o){return o.drop_name==="holiday"}));archive(j.filter(function(o){return o.drop_name!=="holiday"}))}).catch(function(){document.getElementById("psRows").textContent="Could not load orders."})}
 document.getElementById("psRefresh").onclick=load;
 setInterval(function(){var d=document.getElementById("dashContent");if(d&&d.style.display!=="none"&&!loaded){loaded=true;load()}},1000);
 })();
 </script>
 <details id="mlPanel" style="margin:20px 0;background:#fff;border:1px solid #f2d9d0;border-radius:14px;padding:16px 20px;">
-<summary style="cursor:pointer;font-weight:500;">Thanksgiving Mailing List (<span id="mlCount">0</span>)</summary>
+<summary style="cursor:pointer;font-weight:500;">Mailing List (<span id="mlCount">0</span>)</summary>
 <div style="margin:12px 0;display:flex;gap:10px;flex-wrap:wrap;">
 <button type="button" id="mlCopy" style="padding:8px 14px;border:1px solid #c97a6b;background:#c97a6b;color:#fff;border-radius:8px;cursor:pointer;">Copy all emails</button>
 <button type="button" id="mlCsv" style="padding:8px 14px;border:1px solid #c97a6b;background:#fff;color:#c97a6b;border-radius:8px;cursor:pointer;">Download CSV</button>
@@ -868,7 +868,7 @@ const FLAVORS = ['Strawberry Shortcake','Red Velvet Oreo','Funfetti'];
     }
   </script>
 <script>
-/* Thanksgiving extras: rolls and cookies in the same cart as the cake pops */
+/* Extras: rolls and cookies in the same cart as the cake pops */
 (function(){
 var EXTRAS=[{n:'Dinner Rolls 6-Pack',label:'Dinner Rolls (6 rolls)',price:10},{n:'Dinner Rolls 12-Pack',label:'Dinner Rolls (12 rolls)',price:18},{n:'Chocolate Chip Cookies Half Dozen',label:'Brown Butter Chocolate Chip Cookies (half dozen)',price:24}];
 EXTRAS.forEach(function(e){flavorQtys[e.n]=0});
