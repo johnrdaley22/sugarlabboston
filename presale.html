@@ -160,7 +160,7 @@ g=mk("div","grp");g.appendChild(mk("div","gtitle","Christmas Crack"));g.appendCh
 g.appendChild(row("bark","8 oz bag","$15"));box.appendChild(g);
 /* cakesicles */
 g=mk("div","grp");g.appendChild(mk("div","gtitle","Holiday Cakesicles"));
-g.appendChild(mk("div","gnote","Single $5, 3 for $13, half dozen $27, dozen $48. Assortments must follow the quantities listed. No custom splits or substitutions."));
+g.appendChild(mk("div","gnote","Single $5, 3 for $13, half dozen $27, dozen $48. One flavor per order. No substitutions."));
 var cf=mk("details","fl");cf.appendChild(mk("summary",null,"See the flavors"));var ul=mk("ul");
 FL.forEach(function(n,i){var li=mk("li");var b=mk("strong",null,n);li.appendChild(b);li.appendChild(document.createTextNode(": "+FD[i]));ul.appendChild(li)});cf.appendChild(ul);g.appendChild(cf);
 var csBox=mk("div");csBox.id="csBox";g.appendChild(csBox);
@@ -173,11 +173,6 @@ function drawCS(){
  CS.forEach(function(c,i){
   var d=mk("div","cs");
   d.appendChild(sel([["single","Single - $5"],["three","3 for $13"],["half","Half dozen (6) - $27"],["dozen","Dozen (12) - $48"]],c.size,function(v){c.size=v;c.style="one";c.f2="";drawCS();upd()},"Choose a size"));
-  if(c.size==="half"||c.size==="dozen"){
-   var so=[["one","One flavor"]];
-   if(c.size==="half")so.push(["two","Two flavors (3 of each)"]);
-   else{so.push(["two","Two flavors (6 of each)"]);so.push(["all","Assorted holiday dozen (2 of each flavor)"])}
-   d.appendChild(sel(so,c.style,function(v){c.style=v;if(v!=="two")c.f2="";drawCS();upd()},"Choose a style"))}
   if(c.size&&c.style!=="all"){
    d.appendChild(sel(fopts(),c.f1,function(v){c.f1=v;upd()},c.style==="two"?"First flavor":"Choose a flavor"));
    if(c.style==="two")d.appendChild(sel(fopts(),c.f2,function(v){c.f2=v;upd()},"Second flavor"))}
